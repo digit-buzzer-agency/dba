@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Digit Buzzer Agency — a creative digital agency helping startups, businesses, and personal brands grow online. Social media marketing, Meta ads, design, websites, SEO, apps, software and AI automation." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a2e'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffc531'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%234cc9d4' stroke-width='4'/%3E%3C/svg%3E" />
+<title>Digit Buzzer Agency — We Build Brands That People Remember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6fb; --surface:#ffffff; --surface2:#e9eef7;
+    --ink:#12233c; --muted:#52657c; --line:#d9e1ee;
+    --navy:#0b1a2e; --navy2:#12283f;
+    --teal:#0e7c86; --teal-soft:#dff2f1;
+    --coral:#e8502f; --amber:#ffc531; --amber-soft:#fff1cf;
+    --green:#0e7a3e; --green-hover:#0a6533;
+    --on-navy:#eef4fa; --on-navy-muted:#b7c9db;
+    --shadow:0 18px 44px rgba(11,26,46,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1424; --surface:#111f33; --surface2:#182a42;
+      --ink:#edf3f9; --muted:#a9bccf; --line:#263c55;
+      --teal:#2fb3bd; --teal-soft:#12333d;
+      --amber-soft:#3a2f12;
+      --shadow:0 18px 44px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  section{scroll-margin-top:84px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--on-navy);
+    border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;gap:18px;min-height:66px;position:relative}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:1.08rem;line-height:1.15;padding:8px 0}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;
+    font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;color:var(--amber)}
+  .brand-mark{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--navy2);
+    border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
+  .nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 13px;
+    border-radius:10px;color:var(--on-navy-muted)}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-cta{background:var(--green);color:#fff!important;padding:11px 18px!important;border-radius:999px!important;
+    display:inline-flex;align-items:center;gap:8px}
+  .nav-cta:hover{background:var(--green-hover)!important}
+  .menu-btn{display:none;margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;
+    border-radius:10px;width:44px;height:44px;font-size:1.25rem;cursor:pointer}
+  @media (max-width:840px){
+    .menu-btn{display:block}
+    .nav-links{display:none;position:absolute;top:66px;left:-20px;right:-20px;background:var(--navy2);
+      flex-direction:column;align-items:stretch;padding:12px 20px 18px;gap:2px;
+      border-bottom:1px solid rgba(255,255,255,.1)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 12px}
+    .nav-cta{justify-content:center;margin-top:8px}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+    padding:13px 25px;border-radius:999px;font-weight:700;text-decoration:none;
+    border:2px solid transparent;cursor:pointer;font-size:1rem;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-whatsapp{background:var(--green);color:#fff}
+  .btn-whatsapp:hover{background:var(--green-hover)}
+  .btn-amber{background:var(--amber);color:#33230a}
+  .btn-amber:hover{background:#ffcf57}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.42);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{filter:brightness(1.1)}
+  .btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy);color:var(--on-navy);padding:64px 0 72px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  @media (max-width:940px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  .hero-kicker{display:inline-flex;align-items:center;gap:9px;background:rgba(76,201,212,.13);
+    border:1px solid rgba(76,201,212,.42);color:#8fe0e6;font-weight:700;font-size:.85rem;
+    padding:7px 15px;border-radius:999px}
+  .hero-kicker i{width:8px;height:8px;border-radius:50%;background:var(--amber);
+    animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+  .hero-welcome{display:flex;align-items:center;gap:12px;margin-top:26px;
+    font-family:"Archivo",sans-serif;font-weight:800;line-height:1.2;
+    font-size:clamp(1.35rem,3vw,1.8rem);color:#fff}
+  .hero-welcome .welcome-mark{flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+    background:rgba(255,197,49,.16);border:1.5px solid rgba(255,197,49,.55);
+    display:grid;place-items:center}
+  .hero-welcome span{color:var(--amber)}
+  .hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:900;max-width:13ch;margin:18px 0 20px}
+  .hero h1 .hl{color:var(--amber)}
+  .hero h1 .hl2{color:#4cc9d4}
+  .hero-sub{max-width:58ch;color:var(--on-navy-muted);font-size:1.1rem}
+  .hero-sub strong{color:#fff}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 26px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:9px 26px;color:var(--on-navy-muted);
+    font-size:.94rem;font-weight:600}
+  .hero-points span{display:inline-flex;align-items:center;gap:8px}
+
+  /* Buzzer board */
+  .board{background:var(--navy2);border:1px solid rgba(255,255,255,.12);border-radius:28px;
+    padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .board-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .board-brand{font-family:"Archivo",sans-serif;font-weight:800;font-size:1rem}
+  .board-brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;
+    font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber)}
+  .board-live{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:#8fe0e6;
+    border:1px solid rgba(76,201,212,.4);border-radius:999px;padding:5px 12px}
+  .board-live i{width:7px;height:7px;border-radius:50%;background:#35d07f;
+    animation:pulse 2.2s ease-in-out infinite}
+  .buzzer-zone{position:relative;display:grid;place-items:center;padding:34px 0 10px}
+  .ring{position:absolute;border:2px solid rgba(76,201,212,.35);border-radius:50%;
+    width:170px;height:170px;pointer-events:none}
+  .ring.r2{width:238px;height:238px;border-color:rgba(255,197,49,.22)}
+  .ring.r3{width:306px;height:306px;border-color:rgba(255,255,255,.07)}
+  .board.buzzing .ring{animation:ringout .9s ease-out}
+  .board.buzzing .ring.r2{animation-delay:.12s}
+  .board.buzzing .ring.r3{animation-delay:.24s}
+  @keyframes ringout{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.18);opacity:.25}}
+  .buzzer{position:relative;z-index:1;width:148px;height:148px;border-radius:50%;border:0;cursor:pointer;
+    background:radial-gradient(circle at 34% 28%,#ffd968,var(--amber) 58%,#e8a90c);
+    box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 -10px 20px rgba(122,78,0,.35),inset 0 8px 14px rgba(255,255,255,.5);
+    display:grid;place-items:center;transition:transform .12s ease}
+  .buzzer:hover{transform:scale(1.03)}
+  .buzzer:active{transform:scale(.95)}
+  .buzzer span{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.14em;
+    color:#3a2703;text-align:center;line-height:1.25}
+  .wave{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;margin:16px 0 6px}
+  .wave i{width:5px;border-radius:3px;background:#4cc9d4;height:14px;
+    animation:wave 1.6s ease-in-out infinite}
+  .wave i:nth-child(3n){background:var(--amber)}
+  .wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}
+  .wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+  .wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.72s}
+  .wave i:nth-child(8){animation-delay:.84s}.wave i:nth-child(9){animation-delay:.96s}
+  .wave i:nth-child(10){animation-delay:1.08s}.wave i:nth-child(11){animation-delay:1.2s}
+  .wave i:nth-child(12){animation-delay:1.32s}.wave i:nth-child(13){animation-delay:1.44s}
+  @keyframes wave{0%,100%{height:12px}50%{height:38px}}
+  .buzz-msg{text-align:center;color:var(--on-navy-muted);font-size:.97rem;min-height:1.6em}
+  .buzz-msg b{color:#fff}
+  .board-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .board-chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;padding:6px 13px;color:var(--on-navy)}
+
+  /* ---------- Service marquee ---------- */
+  .strip{background:var(--amber);color:#3a2703;overflow:hidden;padding:14px 0}
+  .strip-track{display:flex;width:max-content;animation:slide 38s linear infinite;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.04em;
+    text-transform:uppercase;white-space:nowrap}
+  .strip-track span{padding:0 20px;display:inline-flex;align-items:center;gap:40px}
+  .strip-track b{color:var(--coral)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:80px 0}
+  .sec-head{max-width:740px;margin-bottom:44px}
+  .sec-tag{font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);display:flex;align-items:center;gap:11px}
+  .sec-tag::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--coral)}
+  .sec-head h2{font-size:clamp(1.85rem,4vw,2.65rem);font-weight:800;margin:15px 0 13px}
+  .sec-head p{color:var(--muted);font-size:1.06rem}
+
+  /* ---------- Services ---------- */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:860px){.services{grid-template-columns:1fr}}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;display:flex;gap:20px;position:relative;overflow:hidden}
+  .svc::after{content:attr(data-num);position:absolute;right:16px;top:8px;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:2.3rem;color:var(--surface2);line-height:1}
+  .svc-icon{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;z-index:1}
+  .svc:nth-child(5n+1) .svc-icon{background:var(--teal-soft);color:var(--teal)}
+  .svc:nth-child(5n+2) .svc-icon{background:var(--amber-soft);color:#a96f0d}
+  .svc:nth-child(5n+3) .svc-icon{background:#fde4dc;color:var(--coral)}
+  .svc:nth-child(5n+4) .svc-icon{background:#e2e8fb;color:#4356c4}
+  .svc:nth-child(5n+5) .svc-icon{background:#e2f3e4;color:#2e7d3b}
+  @media (prefers-color-scheme: dark){
+    .svc:nth-child(5n+2) .svc-icon{color:var(--amber)}
+    .svc:nth-child(5n+3) .svc-icon{background:#3d2119;color:#ff9d80}
+    .svc:nth-child(5n+4) .svc-icon{background:#1d2749;color:#93a5f5}
+    .svc:nth-child(5n+5) .svc-icon{background:#18301c;color:#8fd47e}
+  }
+  .svc-body{z-index:1;min-width:0}
+  .svc h3{font-size:1.24rem;font-weight:800;margin-bottom:8px;padding-right:44px}
+  .svc p{color:var(--muted);font-size:.98rem}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0}
+  .tags li{list-style:none;font-size:.8rem;font-weight:700;background:var(--surface2);
+    border-radius:999px;padding:5px 12px}
+
+  /* ---------- About ---------- */
+  .about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about-copy p{color:var(--muted);font-size:1.05rem;margin-bottom:16px}
+  .about-copy p strong{color:var(--ink)}
+  .about-copy .btn{margin-top:10px}
+  .audience{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .aud-row{display:flex;gap:18px;padding:24px 26px;background:var(--bg)}
+  .aud-row + .aud-row{border-top:1px solid var(--line)}
+  .aud-num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:900;background:var(--navy);color:var(--amber)}
+  .aud-row h3{font-size:1.14rem;font-weight:800;margin-bottom:5px}
+  .aud-row p{color:var(--muted);font-size:.96rem}
+
+  /* ---------- Process ---------- */
+  .process{background:var(--navy);color:var(--on-navy)}
+  .process .sec-head p{color:var(--on-navy-muted)}
+  .process .sec-tag{color:#4cc9d4}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media (max-width:940px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px 24px}
+  .step-num{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.4rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.6px var(--amber);margin-bottom:17px}
+  .step h3{font-size:1.14rem;font-weight:800;margin-bottom:9px}
+  .step p{color:var(--on-navy-muted);font-size:.96rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:840px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;font-weight:700;padding:19px 22px;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Archivo",sans-serif;font-size:1.45rem;font-weight:800;
+    color:var(--coral);flex:0 0 auto}
+  details[open] summary::after{content:"–"}
+  details .faq-body{padding:0 22px 21px;color:var(--muted)}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--navy);color:var(--on-navy)}
+  .contact .sec-head p{color:var(--on-navy-muted)}
+  .contact .sec-tag{color:#4cc9d4}
+  .contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+  @media (max-width:940px){.contact-grid{grid-template-columns:1fr}}
+  .contact-cards{display:grid;gap:16px}
+  .contact-card{display:flex;gap:18px;align-items:flex-start;background:var(--navy2);
+    border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px;text-decoration:none;
+    transition:border-color .15s ease,transform .15s ease}
+  .contact-card:hover{border-color:rgba(255,197,49,.55);transform:translateY(-2px)}
+  .contact-icon{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+  .contact-icon.wa{background:#123d24;color:#3ddc84}
+  .contact-icon.mail{background:rgba(255,197,49,.15);color:var(--amber)}
+  .contact-card h3{font-size:1.16rem;font-weight:800;margin-bottom:4px}
+  .contact-card .addr{font-weight:700;color:#fff;word-break:break-all}
+  .contact-card p{color:var(--on-navy-muted);font-size:.94rem;margin-top:5px}
+  .contact-note{background:rgba(76,201,212,.1);border:1px solid rgba(76,201,212,.3);
+    border-radius:22px;padding:24px 26px;color:var(--on-navy-muted);font-size:.97rem}
+  .contact-note b{color:#fff}
+
+  .brief{background:#fff;color:#12233c;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+  @media (max-width:640px){.brief{padding:23px 18px}}
+  .brief h3{font-size:1.22rem;font-weight:800;margin-bottom:6px}
+  .brief > p{color:#52657c;font-size:.94rem;margin-bottom:20px}
+  .brief-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  @media (max-width:560px){.brief-form{grid-template-columns:1fr}}
+  .field.full{grid-column:1/-1}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+  select,input[type="text"],textarea{width:100%;background:#f4f6fb;border:1.5px solid #d9e1ee;
+    border-radius:13px;padding:12px 15px;min-height:50px;color:#12233c}
+  select:focus,input:focus,textarea:focus{border-color:var(--teal);outline:none;
+    box-shadow:0 0 0 3px var(--teal-soft)}
+  .brief-out{margin-top:18px}
+  .brief-out label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+  .brief-out textarea{min-height:168px;resize:vertical;font-size:.94rem;line-height:1.55}
+  .brief-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;align-items:center}
+  .brief-actions .btn{min-height:48px;padding:11px 20px}
+  .btn-copy{background:var(--navy);color:#fff}
+  .btn-copy:hover{background:var(--navy2)}
+  .btn-dl{background:transparent;border-color:#d9e1ee;color:#12233c}
+  .btn-dl:hover{border-color:var(--teal);color:var(--teal)}
+  .copy-status{font-weight:700;color:var(--teal);font-size:.92rem}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy);color:var(--on-navy-muted);
+    border-top:1px solid rgba(255,255,255,.1);
+    padding:42px 0 calc(42px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;justify-content:space-between}
+  .foot-brand{font-family:"Archivo",sans-serif;font-weight:800;color:#fff;font-size:1.05rem}
+  .foot p{font-size:.94rem;margin-top:5px}
+  .foot nav{display:flex;flex-wrap:wrap;gap:4px}
+  .foot nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:9px}
+  .foot nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .foot-contact a{color:var(--amber);text-decoration:none;font-weight:700}
+  .foot-contact a:hover{text-decoration:underline}
+
+  /* Floating WhatsApp */
+  .float-wa{position:fixed;right:18px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:#1faa55;color:#fff;display:grid;place-items:center;text-decoration:none;
+    box-shadow:0 14px 30px rgba(0,0,0,.3);
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .float-wa:hover{background:#178a44}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Digit Buzzer Agency — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="#ffc531"/><circle cx="12" cy="12" r="8" stroke="#4cc9d4" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="#ffc531" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span>Digit Buzzer<small>Agency</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="https://wa.me/923486588922" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        WhatsApp us
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-kicker"><i></i> Creative digital agency</span>
+        <p class="hero-welcome">
+          <span class="welcome-mark" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.6" fill="#ffc531"/><circle cx="12" cy="12" r="7.6" stroke="#4cc9d4" stroke-width="2"/><path d="M12 1.6v2.8M12 19.6v2.8M1.6 12h2.8M19.6 12h2.8" stroke="#ffc531" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span style="color:#fff">Welcome to <span>Digit Buzzer Agency</span></span>
+        </p>
+        <h1>We Build <span class="hl">Brands</span> That People <span class="hl2">Remember.</span></h1>
+        <p class="hero-sub"><strong>Digit Buzzer Agency</strong> is a creative digital agency helping startups, businesses, and personal brands grow online — with marketing, design, websites, apps, software and AI automation working together under one roof.</p>
+        <div class="hero-actions">
+          <a class="btn btn-whatsapp" href="https://wa.me/923486588922" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="mailto:digitbuzzeragency@gmail.com">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Email us
+          </a>
+        </div>
+        <div class="hero-points">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#4cc9d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>10 services, one team</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#4cc9d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Strategy, design &amp; technology together</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#4cc9d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Built for startups, businesses &amp; creators</span>
+        </div>
+      </div>
+
+      <div class="board" id="buzzerBoard">
+        <div class="board-top">
+          <p class="board-brand">Digit Buzzer<small>Agency</small></p>
+          <span class="board-live"><i></i>Ready to buzz</span>
+        </div>
+        <div class="buzzer-zone">
+          <span class="ring" aria-hidden="true"></span>
+          <span class="ring r2" aria-hidden="true"></span>
+          <span class="ring r3" aria-hidden="true"></span>
+          <button type="button" class="buzzer" id="buzzerBtn" aria-label="Press the buzzer to see what we do">
+            <span>PRESS<br>THE BUZZ</span>
+          </button>
+        </div>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="buzz-msg" id="buzzMsg" aria-live="polite">Press the buzzer — <b>let’s make some noise for your brand.</b></p>
+        <div class="board-chips" aria-hidden="true">
+          <span>Social Media</span><span>Meta Ads</span><span>Websites</span><span>Branding</span><span>Apps</span><span>AI Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+      <span>Social Media Marketing <b>✦</b> Meta Ads Management <b>✦</b> Graphic Design <b>✦</b> Website Development <b>✦</b> SEO Services <b>✦</b> Content Creation <b>✦</b> Brand Strategy <b>✦</b> App Development <b>✦</b> Software Development <b>✦</b> AI Automation <b>✦</b></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Our services</p>
+        <h2>Everything your brand needs to grow online</h2>
+        <p>Ten services, one connected team. Start with a single service or let us build your complete digital presence — marketing, creative and technology pulling in the same direction.</p>
+      </div>
+      <div class="services">
+
+        <article class="svc" data-num="01">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5.5" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="3" stroke="currentColor" stroke-width="2"/><path d="m8.6 10.6 6.8-3.8M8.6 13.4l6.8 3.8" stroke="currentColor" stroke-width="2"/></svg></div>
+          <div class="svc-body">
+            <h3>Social Media Marketing</h3>
+            <p>Day-to-day management of your social profiles — content planning, publishing, community engagement and steady growth across the platforms your audience actually uses.</p>
+            <ul class="tags"><li>Page management</li><li>Content calendars</li><li>Community growth</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="02">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
+          <div class="svc-body">
+            <h3>Meta Ads Management</h3>
+            <p>Facebook and Instagram ad campaigns planned, launched and optimised around your goals — reach, leads, messages or sales — with clear reporting on every result.</p>
+            <ul class="tags"><li>Campaign setup</li><li>Audience targeting</li><li>Optimisation &amp; reports</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="03">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19l7-7a4.2 4.2 0 1 0-6-6l-7 7v6h6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m13.5 7.5 3 3M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="svc-body">
+            <h3>Graphic Design</h3>
+            <p>Scroll-stopping visuals for every touchpoint — logos, social media posts, ad creatives, banners and marketing material that looks unmistakably like your brand.</p>
+            <ul class="tags"><li>Logos &amp; identity</li><li>Social creatives</li><li>Ad design</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="04">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m9.5 13-2 2 2 2M14.5 13l2 2-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="svc-body">
+            <h3>Website Development</h3>
+            <p>Fast, professional websites that turn visitors into enquiries — business sites, landing pages and online stores designed for phones first and built to be found.</p>
+            <ul class="tags"><li>Business websites</li><li>Landing pages</li><li>E-commerce</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="05">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 12.5v-2M10.5 12.5V8M13.5 12.5v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="svc-body">
+            <h3>SEO Services</h3>
+            <p>Get found when customers search. We improve your site structure, content and local presence so the right people discover you on Google — and keep coming.</p>
+            <ul class="tags"><li>Keyword research</li><li>On-page SEO</li><li>Local SEO</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="06">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg></div>
+          <div class="svc-body">
+            <h3>Content Creation</h3>
+            <p>Reels, short videos, images and copy made to earn attention — content planned around your audience, written in your voice and ready to post on schedule.</p>
+            <ul class="tags"><li>Reels &amp; short video</li><li>Captions &amp; copy</li><li>Monthly content</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="07">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.4 4.9L20 8.7l-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="svc-body">
+            <h3>Brand Strategy</h3>
+            <p>Positioning, messaging and a visual identity with a point of view — so your brand is easy to recognise, easy to trust and hard to forget.</p>
+            <ul class="tags"><li>Positioning</li><li>Brand identity</li><li>Messaging</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="08">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="6" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div class="svc-body">
+            <h3>App Development</h3>
+            <p>Mobile apps designed around your customers and your business — from first idea and prototype to a polished product your users enjoy opening.</p>
+            <ul class="tags"><li>Android &amp; iOS</li><li>UI/UX design</li><li>Launch support</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="09">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 6-5 6 5 6M16 6l5 6-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 4l-3 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <div class="svc-body">
+            <h3>Software Development</h3>
+            <p>Custom software that fits how your business actually works — dashboards, booking systems, internal tools and integrations that save your team hours.</p>
+            <ul class="tags"><li>Custom systems</li><li>Dashboards</li><li>Integrations</li></ul>
+          </div>
+        </article>
+
+        <article class="svc" data-num="10">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M5 5l2.2 2.2M16.8 16.8 19 19M19 5l-2.2 2.2M7.2 16.8 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="svc-body">
+            <h3>AI Automation</h3>
+            <p>Practical AI for everyday work — automated replies, lead follow-ups, content workflows and smart assistants that respond fast while you focus on the business.</p>
+            <ul class="tags"><li>Chat automation</li><li>Lead follow-up</li><li>Workflow automation</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <p class="sec-tag">About us</p>
+        <h2 style="font-size:clamp(1.85rem,4vw,2.65rem);font-weight:800;margin:15px 0 16px">A creative digital agency with one job: your growth</h2>
+        <p><strong>Digit Buzzer Agency is a creative digital agency helping startups, businesses, and personal brands grow online.</strong></p>
+        <p>Most brands don’t have a quality problem — they have a visibility problem. Great products and services stay unnoticed when the marketing, design and technology behind them pull in different directions. We bring all three together, so every post, ad, page and product tells the same memorable story.</p>
+        <p>Whether you are launching something new, growing an established business, or building a name people recognise, we plan the strategy, create the content, build the technology — and keep improving it with you.</p>
+        <a class="btn btn-teal" href="#contact">Start a project
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="audience">
+        <div class="aud-row">
+          <span class="aud-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Startups</h3>
+            <p>Launch with a brand, website and marketing engine that look established from day one — without hiring a full in-house team.</p>
+          </div>
+        </div>
+        <div class="aud-row">
+          <span class="aud-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Businesses</h3>
+            <p>Turn your online presence into a steady source of enquiries with ads, SEO, content and software that work as one system.</p>
+          </div>
+        </div>
+        <div class="aud-row">
+          <span class="aud-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Personal brands</h3>
+            <p>Grow an audience that knows your name — consistent content, a recognisable identity and a presence people remember.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">How we work</p>
+        <h2>From first conversation to a brand people remember</h2>
+        <p>A clear process, honest communication, and no jargon. You always know what we are building, why, and what happens next.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>Discover</h3>
+          <p>We learn about your business, audience and goals, and audit your current online presence to find the biggest opportunities first.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>Strategise</h3>
+          <p>You get a clear plan — which services, in what order, aimed at which results — with honest recommendations and a transparent quote.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>Create &amp; build</h3>
+          <p>Design, content, campaigns, websites, apps and automations are produced and reviewed with you before anything goes live.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">04</div>
+          <h3>Launch &amp; grow</h3>
+          <p>We launch, measure what works, and keep refining — so your brand gets more visible, more trusted and more memorable over time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">FAQ</p>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What services does Digit Buzzer Agency offer?</summary>
+          <div class="faq-body">Ten services under one roof: Social Media Marketing, Meta Ads Management, Graphic Design, Website Development, SEO Services, Content Creation, Brand Strategy, App Development, Software Development and AI Automation. You can start with one or combine several into a complete growth plan.</div>
+        </details>
+        <details>
+          <summary>Who do you work with?</summary>
+          <div class="faq-body">Startups launching something new, established businesses that want more customers online, and personal brands building an audience. If you want to grow online and be remembered for it, we can help.</div>
+        </details>
+        <details>
+          <summary>How do we start a project?</summary>
+          <div class="faq-body">Message us on WhatsApp at +923486588922 or email digitbuzzeragency@gmail.com. Tell us about your business and goals — or use the project brief builder below — and we will reply with honest recommendations and next steps.</div>
+        </details>
+        <details>
+          <summary>Can you handle everything, or just one part?</summary>
+          <div class="faq-body">Both. Many clients begin with a single service, such as social media marketing or a new website, then add ads, SEO, content or automation as they grow. Because everything sits with one team, each new piece strengthens the rest.</div>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <div class="faq-body">Every project is quoted individually after we understand your goals — no generic packages that include things you don’t need. Send us a brief and we will give you a clear, transparent quote before any work begins.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Contact</p>
+        <h2>Ready to build a brand people remember?</h2>
+        <p>Tell us where you want to go. Message us directly, or build a project brief in under a minute and send it over.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <a class="contact-card" href="https://wa.me/923486588922" target="_blank" rel="noopener">
+            <span class="contact-icon wa" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            </span>
+            <span>
+              <h3>WhatsApp</h3>
+              <span class="addr">+923486588922</span>
+              <p>Fastest way to reach us. Tap to start a chat about your project.</p>
+            </span>
+          </a>
+          <a class="contact-card" href="mailto:digitbuzzeragency@gmail.com">
+            <span class="contact-icon mail" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>
+              <h3>Email</h3>
+              <span class="addr">digitbuzzeragency@gmail.com</span>
+              <p>Send your project details, questions or brief — we reply with next steps.</p>
+            </span>
+          </a>
+          <p class="contact-note"><b>Not sure what you need?</b> That’s normal. Tell us your goal — more customers, a stronger brand, a new website or app — and we will recommend the right mix of services, honestly and without obligation.</p>
+        </div>
+
+        <div class="brief">
+          <h3>Build your project brief</h3>
+          <p>Answer a few questions and we’ll turn them into a ready-to-send message. Copy it into WhatsApp or email, or download it as a text file.</p>
+          <form class="brief-form" id="briefForm">
+            <div class="field">
+              <label for="fName">Your name</label>
+              <input type="text" id="fName" placeholder="e.g. Ahmed Khan" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="fBusiness">Business / brand name</label>
+              <input type="text" id="fBusiness" placeholder="e.g. Khan Clothing Co." autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="fService">Service you need</label>
+              <select id="fService">
+                <option>Social Media Marketing</option>
+                <option>Meta Ads Management</option>
+                <option>Graphic Design</option>
+                <option>Website Development</option>
+                <option>SEO Services</option>
+                <option>Content Creation</option>
+                <option>Brand Strategy</option>
+                <option>App Development</option>
+                <option>Software Development</option>
+                <option>AI Automation</option>
+                <option>Full package — help me choose</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fGoal">Your main goal</label>
+              <select id="fGoal">
+                <option>Grow my brand online</option>
+                <option>Get more customers &amp; sales</option>
+                <option>Launch a new business or product</option>
+                <option>Build a website, app or software</option>
+                <option>Automate and save time</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fMsg">Anything else we should know?</label>
+              <textarea id="fMsg" rows="3" placeholder="Your current website or social links, timeline, budget range…"></textarea>
+            </div>
+          </form>
+          <div class="brief-out">
+            <label for="briefText">Your message</label>
+            <textarea id="briefText" readonly></textarea>
+          </div>
+          <div class="brief-actions">
+            <button type="button" class="btn btn-copy" id="copyBtn">Copy brief</button>
+            <button type="button" class="btn btn-dl" id="dlBtn">Download .txt</button>
+            <span class="copy-status" id="copyStatus" role="status"></span>
+          </div>
+          <div class="brief-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/923486588922" target="_blank" rel="noopener">Send via WhatsApp</a>
+            <a class="btn btn-amber" href="mailto:digitbuzzeragency@gmail.com">Send via email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="foot-brand">Digit Buzzer Agency</p>
+      <p>We Build Brands That People Remember.</p>
+      <p class="foot-contact">
+        <a href="mailto:digitbuzzeragency@gmail.com">digitbuzzeragency@gmail.com</a><br>
+        <a href="https://wa.me/923486588922" target="_blank" rel="noopener">WhatsApp: +923486588922</a>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/923486588922" target="_blank" rel="noopener" aria-label="Chat with Digit Buzzer Agency on WhatsApp">
+  <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.closest('a')){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.setAttribute('aria-label','Open menu');
+      menuBtn.textContent = '☰';
+    }
+  });
+
+  /* Marquee: duplicate content for a seamless loop */
+  var track = document.getElementById('stripTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- The Buzzer ---------- */
+  var board = document.getElementById('buzzerBoard');
+  var buzzMsg = document.getElementById('buzzMsg');
+  var buzzes = [
+    'Now buzzing: <b>Social Media Marketing</b> — a feed people stop for.',
+    'Now buzzing: <b>Meta Ads Management</b> — ads aimed at buyers, not browsers.',
+    'Now buzzing: <b>Graphic Design</b> — visuals that look unmistakably yours.',
+    'Now buzzing: <b>Website Development</b> — a site that turns visits into enquiries.',
+    'Now buzzing: <b>SEO Services</b> — be the answer when customers search.',
+    'Now buzzing: <b>Content Creation</b> — reels and posts worth sharing.',
+    'Now buzzing: <b>Brand Strategy</b> — a name people remember.',
+    'Now buzzing: <b>App Development</b> — your business in their pocket.',
+    'Now buzzing: <b>Software Development</b> — tools built around your workflow.',
+    'Now buzzing: <b>AI Automation</b> — fast replies, even while you sleep.'
+  ];
+  var buzzIndex = -1;
+  document.getElementById('buzzerBtn').addEventListener('click', function(){
+    buzzIndex = (buzzIndex + 1) % buzzes.length;
+    buzzMsg.innerHTML = buzzes[buzzIndex];
+    board.classList.remove('buzzing');
+    void board.offsetWidth; /* restart the ring animation */
+    board.classList.add('buzzing');
+  });
+
+  /* ---------- Project brief builder ---------- */
+  var fields = {
+    name: document.getElementById('fName'),
+    business: document.getElementById('fBusiness'),
+    service: document.getElementById('fService'),
+    goal: document.getElementById('fGoal'),
+    msg: document.getElementById('fMsg')
+  };
+  var briefText = document.getElementById('briefText');
+
+  function buildBrief(){
+    var lines = [
+      'Hello Digit Buzzer Agency,',
+      '',
+      'I would like to start a project with you.',
+      '',
+      'Name: ' + (fields.name.value.trim() || '—'),
+      'Business / brand: ' + (fields.business.value.trim() || '—'),
+      'Service needed: ' + fields.service.value,
+      'Main goal: ' + fields.goal.value
+    ];
+    if(fields.msg.value.trim()){
+      lines.push('', 'Details:', fields.msg.value.trim());
+    }
+    lines.push('', 'Please send me your recommendations and a quote. Thank you!');
+    briefText.value = lines.join('\n');
+  }
+  Object.keys(fields).forEach(function(k){
+    fields[k].addEventListener('input', buildBrief);
+    fields[k].addEventListener('change', buildBrief);
+  });
+  buildBrief();
+
+  var copyStatus = document.getElementById('copyStatus');
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    function done(){
+      copyStatus.textContent = 'Copied ✓ — now paste it into WhatsApp or email.';
+      setTimeout(function(){ copyStatus.textContent = ''; }, 4000);
+    }
+    function fallback(){
+      briefText.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      done();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(briefText.value).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([briefText.value], { type:'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'digit-buzzer-agency-brief.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>
