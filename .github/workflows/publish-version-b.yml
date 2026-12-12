@@ -1,0 +1,20 @@
+name: Publish Version B
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore index.html from 24a3d5d and back up current
+        run: |
+          cp index.html homepage-before-version-b-backup.html
+          git checkout 24a3d5d24e8ccdcc9b3e26bfd8582f0e8b631f50 -- index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html homepage-before-version-b-backup.html
+          git commit -m "Publish Version B (24a3d5d) as live index.html; backup previous homepage"
+          git push
