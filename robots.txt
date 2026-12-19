@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digit-buzzer-agency.github.io/dba/sitemap.xml
