@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://digit-buzzer-agency.github.io/dba/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/about/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/contact/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/disclaimer/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/privacy-policy/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/refund-policy/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://digit-buzzer-agency.github.io/dba/terms/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/about.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/branding-video.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/contact.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/countries.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/country-pakistan.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/country-uae.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/country-uk.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/country-usa.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/email-whatsapp.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/google-ads.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/industries.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/meta-ads.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/packages.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/privacy.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/seo.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/services.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/social-media.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/terms.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/tracking-reports.html</loc></url>
+  <url><loc>https://digit-buzzer-agency.github.io/dba/website-design.html</loc></url>
 </urlset>
