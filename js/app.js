@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded',function(){
    form.addEventListener('submit',function(e){
      e.preventDefault();
      var d={};new FormData(form).forEach(function(v,k){d[k]=String(v).trim();});
-     var lines=['Assalam-o-Alaikum, mujhe free audit chahiye.',''];
+     var lines=['Hello Digit Buzzer Agency, I need a free audit.',''];
      if(d.name)lines.push('Name: '+d.name);
      if(d.business)lines.push('Business: '+d.business);
      if(d.phone)lines.push('Phone/WhatsApp: '+d.phone);
